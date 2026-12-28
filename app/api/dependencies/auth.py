@@ -48,6 +48,13 @@ async def get_current_user(
             detail="User not found",
         )
 
+    if user.is_blocked:
+
+        raise HTTPException(
+            status_code=403,
+            detail="Account is blocked",
+        )
+
 
     return user
 

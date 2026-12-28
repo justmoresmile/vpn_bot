@@ -1,3 +1,5 @@
+import os
+
 from app.domain.server import Server
 from app.repositories.server_repository import server_repo
 
@@ -5,21 +7,15 @@ from app.repositories.server_repository import server_repo
 def main():
     server = Server(
         id=None,
-        name="Russia Reality",
-
-        host="panel.crimea-vpn.ru",
-
-        api_url="https://panel.crimea-vpn.ru/KFjO46n1bgoc1AY7yB",
-        api_token="qfCUGB3fHpETcGIb8MEPbdZdjxhSlY83gbOGN29cXO4vBreC",
-
-        country="RU",
-
+        name=os.environ.get("SEED_SERVER_NAME", "Server"),
+        host=os.environ["SEED_SERVER_HOST"],
+        api_url=os.environ["SEED_SERVER_API_URL"],
+        api_token=os.environ["SEED_SERVER_API_TOKEN"],
+        country=os.environ.get("SEED_SERVER_COUNTRY", "DE"),
         enabled=True,
-        )
-
+    )
     server = server_repo.create(server)
-
-    print(f"Сервер добавлен. ID = {server.id}")
+    print(f"Created server id={server.id} name={server.name}")
 
 
 if __name__ == "__main__":

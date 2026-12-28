@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustVPN — Скачать на Android и iOS · Регистрация</title>
+  <meta name="description" content="Скачайте JustVPN на Android или iOS напрямую без магазинов приложений. Бесплатный режим без регистрации и Premium от 3 ₽/день." />
+  <style>
+    :root {
+      --bg: #07090D;
+      --card: #12161F;
+      --card-2: #0C0F16;
+      --border: #1F2633;
+      --border-strong: #2B3548;
+      --text: #F3F6FA;
+      --muted: #96A1B2;
+      --subtle: #707C91;
+      --accent: #10E5A5;
+      --accent-dark: #05140E;
+      --danger: #FF6B6B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(720px circle at 50% -10%, rgba(16, 229, 165, 0.15), transparent 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(18, 22, 31, 0.8);
+      border: 1px solid var(--border);
+    }
+    .status-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .tg-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      transition: background 0.15s ease;
+    }
+    .tg-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Hero Split */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 229, 165, 0.1);
+      border: 1px solid rgba(16, 229, 165, 0.28);
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    /* Download Buttons */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 540px;
+      margin-bottom: 14px;
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+      text-align: left;
+    }
+    .dl-btn:active { transform: scale(0.985); }
+    .dl-btn-android {
+      background: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 0 32px rgba(16, 229, 165, 0.22);
+    }
+    .dl-btn-android:hover { filter: brightness(1.06); }
+    .dl-btn-ios {
+      background: #FFFFFF;
+      color: #080A0E;
+    }
+    .dl-btn-ios:hover { opacity: 0.92; }
+    .dl-btn-win {
+      background: #161C28;
+      border-color: #2B3548;
+      color: #F3F6FA;
+    }
+    .dl-btn-win:hover { border-color: var(--accent); }
+    .dl-meta {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.72;
+      margin-bottom: 2px;
+    }
+    .dl-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .dl-icon {
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .free-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .free-hint strong { color: var(--accent); font-weight: 600; }
+
+    /* Install accordion */
+    .install-details {
+      max-width: 540px;
+      margin-bottom: 22px;
+      border-radius: 14px;
+      background: rgba(18, 22, 31, 0.65);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .install-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D7E0EC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .install-details summary::-webkit-details-marker { display: none; }
+    .install-body {
+      padding: 0 16px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Optional Email Registration Card */
+    .auth-card {
+      max-width: 540px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(18, 22, 31, 0.9);
+      border: 1px solid var(--border);
+    }
+    .auth-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .auth-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .auth-tag {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .auth-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .auth-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 229, 165, 0.14);
+    }
+    .input-code {
+      text-align: center;
+      letter-spacing: 0.25em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .btn-ghost:hover { color: #fff; }
+    .auth-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .auth-msg.ok {
+      display: block;
+      background: rgba(16, 229, 165, 0.1);
+      border: 1px solid rgba(16, 229, 165, 0.28);
+      color: #B8F7E2;
+    }
+    .auth-msg.err {
+      display: block;
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      color: #FFC2C2;
+    }
+    .hidden { display: none !important; }
+
+    /* Phone Mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 272px;
+      background: #080A0E;
+      border: 6px solid #1F2633;
+      border-radius: 38px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 44px rgba(16, 229, 165, 0.12);
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+    .phone-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 229, 165, 0.14);
+      color: var(--accent);
+    }
+    .phone-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0 22px;
+    }
+    .vpn-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at 35% 30%, #1DF2B3, #0BB884);
+      box-shadow: 0 0 42px rgba(16, 229, 165, 0.38);
+      color: #04150F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .vpn-circle:active { transform: scale(0.95); }
+    .vpn-circle.off {
+      background: #171D29;
+      box-shadow: none;
+      color: #8B96A9;
+    }
+    .vpn-circle-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .phone-status {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .phone-rows {
+      display: grid;
+      gap: 8px;
+    }
+    .phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Feature / Tariff Strip */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .feat-card.premium {
+      background: linear-gradient(180deg, rgba(16, 229, 165, 0.08) 0%, #12161F 100%);
+      border-color: rgba(16, 229, 165, 0.32);
+    }
+    .feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .feat-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .feat-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .feat-price.muted { color: var(--muted); }
+    .feat-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #171D29;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .status-pill { display: inline-flex; }
+      .dl-grid { grid-template-columns: 1fr 1fr; }
+      .auth-row { flex-direction: row; }
+      .hero h1 { font-size: 42px; }
+    }
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.25fr 0.75fr; }
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>JustVPN</span>
+      </div>
+      <div class="header-right">
+        <span class="status-pill">
+          <span class="status-pill-dot"></span>
+          <span id="hdrVersion">v1.2.0 · Работает без VPN</span>
+        </span>
+        <a href="https://app.just-cdn.com/" class="tg-btn">Личный кабинет</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span>Obsidian Air</span>
+          <span>•</span>
+          <span>Android · iOS · Windows</span>
+        </div>
+
+        <h1>Один клик — и интернет снова свободный</h1>
+        <p class="hero-sub">
+          Стабильный доступ к YouTube и зарубежным сервисам, автоматический обход российских сайтов и честная оплата без автосписаний.
+        </p>
+
+        <!-- Dual Download Buttons -->
+        <div class="dl-grid">
+          <a id="androidBtn" href="/downloads/justvpn-android-latest.apk" class="dl-btn dl-btn-android" download>
+            <div>
+              <div class="dl-meta" id="androidMeta">Прямой APK · v1.2.0</div>
+              <div class="dl-title">Скачать на Android</div>
+            </div>
+            <span class="dl-icon">⬇</span>
+          </a>
+
+          <a id="iosBtn" href="#ios-install" onclick="handleIosClick(event)" class="dl-btn dl-btn-ios">
+            <div>
+              <div class="dl-meta" id="iosMeta">TestFlight / IPA · iOS 15+</div>
+              <div class="dl-title" id="iosTitle">Скачать на iOS</div>
+            </div>
+            <span class="dl-icon"></span>
+          </a>
+
+          <a id="winBtn" href="#ios-install" onclick="handleWinClick(event)" class="dl-btn dl-btn-win" style="grid-column: 1 / -1;">
+            <div>
+              <div class="dl-meta" id="winMeta">Windows 10/11 (x64) · TUN + Системный прокси</div>
+              <div class="dl-title" id="winTitle">Скачать на Windows</div>
+            </div>
+            <span class="dl-icon">⊞</span>
+          </a>
+        </div>
+
+        <div class="free-hint">
+          <span>✓</span>
+          <span><strong>Бесплатный режим работает сразу</strong> — регистрация не требуется.</span>
+        </div>
+
+        <!-- Install Instructions -->
+        <details class="install-details" id="ios-install">
+          <summary>
+            <span>Как установить на Android и iOS за 30 секунд</span>
+            <span style="color:var(--accent)">▾</span>
+          </summary>
+          <div class="install-body">
+            <div><strong style="color:#fff">Android:</strong> нажмите «Скачать на Android», откройте файл <code>justvpn-android-latest.apk</code> и разрешите установку из браузера. Дальше приложение обновляется само.</div>
+            <div id="iosGuideText"><strong style="color:#fff">iOS (iPhone / iPad):</strong> нативное приложение для iOS готовится к публикации через TestFlight / прямую установку с сайта. Оставьте Email ниже — пришлём ссылку, как только откроем доступ, либо используйте аккаунт на Android уже сейчас.</div>
+            <div id="winGuideText"><strong style="color:#fff">Windows 10/11:</strong> десктоп-версия с режимами TUN (весь ПК) и Системный прокси (без прав администратора) готовится к выкладке — ссылка появится автоматически после сборки релиза.</div>
+          </div>
+        </details>
+
+        <!-- Optional Email Registration Card -->
+        <div class="auth-card">
+          <div class="auth-head">
+            <span class="auth-title">Нужен Premium или до 10 устройств?</span>
+            <span class="auth-tag">Опционально</span>
+          </div>
+          <p class="auth-desc">
+            Создайте аккаунт по Email — пришлём 6-значный код и кнопку быстрого входа (Magic Link). Можно сделать и позже прямо в приложении.
+          </p>
+
+          <!-- Step 1: Email -->
+          <div id="stepEmail" class="auth-row">
+            <input id="emailInput" type="email" autocomplete="email" placeholder="Введите ваш Email..." class="input" />
+            <button id="sendBtn" onclick="requestCode()" class="btn-primary">Получить код</button>
+          </div>
+
+          <!-- Step 2: Code -->
+          <div id="stepCode" class="hidden" style="display:grid; gap:10px;">
+            <div class="auth-row">
+              <input id="codeInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" class="input input-code" />
+              <button id="verifyBtn" onclick="verifyCode()" class="btn-primary">Подтвердить</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button onclick="resetEmail()" class="btn-ghost">← Изменить Email</button>
+              <button id="resendBtn" onclick="requestCode()" class="btn-ghost" disabled>Повторить через 60с</button>
+            </div>
+          </div>
+
+          <div id="authMsg" class="auth-msg"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Obsidian Air Phone Mockup -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-top">
+            <span style="font-weight:700; color:#fff;">JustVPN</span>
+            <span class="phone-badge">Obsidian Air</span>
+          </div>
+          <div class="phone-center">
+            <button id="phoneBtn" onclick="togglePhone()" class="vpn-circle" aria-label="Переключить VPN">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
+              <span id="phoneBtnTxt" class="vpn-circle-label">Подключено</span>
+            </button>
+            <div id="phoneStatus" class="phone-status">Нидерланды · 45 мс</div>
+          </div>
+          <div class="phone-rows">
+            <div class="phone-row">
+              <span style="color:var(--muted)">Локация</span>
+              <span style="color:#fff; font-weight:600">🇳🇱 Нидерланды</span>
+            </div>
+            <div class="phone-row">
+              <span style="color:var(--muted)">Обход сайтов РФ</span>
+              <span style="color:var(--accent); font-weight:600">Вкл</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 3 Cards -->
+    <section class="cards-grid">
+      <div class="feat-card">
+        <div class="feat-top">
+          <span class="feat-title">Бесплатный режим (Free)</span>
+          <span class="feat-price muted">0 ₽</span>
+        </div>
+        <p class="feat-text">
+          Минимальная скорость, по 30 минут за просмотр рекламы, 1 устройство. Запускается сразу после установки без регистрации.
+        </p>
+      </div>
+
+      <div class="feat-card premium">
+        <div class="feat-top">
+          <span class="feat-title">Premium</span>
+          <span class="feat-price">от 3 ₽/день</span>
+        </div>
+        <p class="feat-text" style="color:#D7E0EC">
+          Полная скорость без рекламы и таймеров, до 10 устройств на аккаунте, умный обход сайтов РФ. Пополнение от 25 ₽ без автосписаний.
+        </p>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-top">
+          <span class="feat-title">Автообновления</span>
+          <span class="feat-price muted">OTA</span>
+        </div>
+        <p class="feat-text">
+          Приложение само проверяет свежие версии без Google Play, а вход по Email работает через 6-значный код или кнопку Magic Link из письма.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© JustVPN</span>
+      <span>Прямой доступ · Без VPN</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let currentEmail = "";
+    let resendTimer = null;
+    let resendLeft = 0;
+    let iosDownloadUrl = null;
+    let winDownloadUrl = null;
+    let phoneOn = true;
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.opacity = "1";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.opacity = "0"; }, 3000);
+    }
+
+    function setMsg(kind, text) {
+      const box = document.getElementById("authMsg");
+      box.className = "auth-msg " + kind;
+      box.textContent = text;
+    }
+
+    function clearMsg() {
+      const box = document.getElementById("authMsg");
+      box.className = "auth-msg";
+      box.textContent = "";
+    }
+
+    function togglePhone() {
+      phoneOn = !phoneOn;
+      const btn = document.getElementById("phoneBtn");
+      const txt = document.getElementById("phoneBtnTxt");
+      const st = document.getElementById("phoneStatus");
+      if (phoneOn) {
+        btn.classList.remove("off");
+        txt.textContent = "Подключено";
+        st.textContent = "Нидерланды · 45 мс";
+        st.style.color = "var(--accent)";
+      } else {
+        btn.classList.add("off");
+        txt.textContent = "Подключить";
+        st.textContent = "Отключено";
+        st.style.color = "var(--muted)";
+      }
+    }
+
+    async function loadReleases() {
+      try {
+        const rA = await fetch("/api/v1/app/update?platform=android&current_build=0");
+        if (rA.ok) {
+          const data = await rA.json();
+          if (data.latest_version) {
+            document.getElementById("hdrVersion").textContent = "v" + data.latest_version + " · Работает без VPN";
+            document.getElementById("androidMeta").textContent = "Прямой APK · v" + data.latest_version;
+          }
+          if (data.download_url) {
+            document.getElementById("androidBtn").href = data.download_url;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const rI = await fetch("/api/v1/app/update?platform=ios&current_build=0");
+        if (rI.ok) {
+          const data = await rI.json();
+          if (data.download_url) {
+            iosDownloadUrl = data.download_url;
+            const btn = document.getElementById("iosBtn");
+            btn.href = data.download_url;
+            btn.setAttribute("target", "_blank");
+            btn.setAttribute("rel", "noopener");
+            document.getElementById("iosMeta").textContent = "v" + (data.latest_version || "1.0") + " · TestFlight / IPA";
+            document.getElementById("iosGuideText").innerHTML =
+              '<strong style="color:#fff">iOS (iPhone / iPad):</strong> установите TestFlight из App Store, нажмите «Скачать на iOS» выше и войдите по Email.';
+          } else {
+            document.getElementById("iosMeta").textContent = "Скоро · TestFlight / IPA";
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const rW = await fetch("/api/v1/app/update?platform=windows&current_build=0");
+        if (rW.ok) {
+          const data = await rW.json();
+          if (data.download_url) {
+            winDownloadUrl = data.download_url;
+            const btn = document.getElementById("winBtn");
+            btn.href = data.download_url;
+            btn.setAttribute("download", "");
+            document.getElementById("winMeta").textContent = "Установщик .exe · Windows 10/11 · v" + (data.latest_version || "1.2.2");
+            document.getElementById("winGuideText").innerHTML =
+              '<strong style="color:#fff">Windows 10/11:</strong> скачайте установщик <code>JustVPN-Setup.exe</code> и запустите его (потребуются права администратора). Приложение установится в Program Files и будет обновляться автоматически.';
+          } else {
+            document.getElementById("winMeta").textContent = "Скоро · Windows 10/11 (TUN + Прокси)";
+          }
+        }
+      } catch (_) {}
+    }
+
+    function handleWinClick(e) {
+      if (winDownloadUrl) return;
+      e.preventDefault();
+      document.getElementById("ios-install").open = true;
+      showToast("Сборка для Windows готова к выкладке — инструкция открыта ниже");
+    }
+
+    function handleIosClick(e) {
+      if (iosDownloadUrl) return;
+      e.preventDefault();
+      const det = document.getElementById("ios-install");
+      det.open = true;
+      showToast("Сборка для iOS скоро появится — инструкция открыта ниже");
+    }
+
+    function startResendCooldown(seconds) {
+      clearInterval(resendTimer);
+      resendLeft = seconds;
+      const btn = document.getElementById("resendBtn");
+      btn.disabled = true;
+      btn.textContent = "Повторить через " + resendLeft + "с";
+      resendTimer = setInterval(() => {
+        resendLeft -= 1;
+        if (resendLeft <= 0) {
+          clearInterval(resendTimer);
+          btn.disabled = false;
+          btn.textContent = "Отправить код ещё раз";
+        } else {
+          btn.textContent = "Повторить через " + resendLeft + "с";
+        }
+      }, 1000);
+    }
+
+    async function requestCode() {
+      const input = document.getElementById("emailInput");
+      const email = (input.value || "").trim().toLowerCase();
+      if (!email || !email.includes("@") || !email.includes(".")) {
+        setMsg("err", "Введите корректный Email (например, name@mail.ru).");
+        return;
+      }
+      const sendBtn = document.getElementById("sendBtn");
+      sendBtn.disabled = true;
+      clearMsg();
+      try {
+        const res = await fetch("/api/v1/auth/email/request-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (res.status === 429) {
+            const wait = (data.detail && data.detail.retry_after) ? data.detail.retry_after : 60;
+            setMsg("err", "Слишком частые запросы. Попробуйте через " + wait + " сек.");
+            startResendCooldown(wait);
+          } else {
+            setMsg("err", "Не удалось отправить код. Проверьте Email и попробуйте снова.");
+          }
+          return;
+        }
+        currentEmail = email;
+        document.getElementById("stepEmail").classList.add("hidden");
+        document.getElementById("stepCode").classList.remove("hidden");
+        document.getElementById("codeInput").focus();
+        setMsg("ok", "Код отправлен на " + email + ". Введите 6 цифр ниже или нажмите кнопку «Войти в JustVPN» прямо в письме.");
+        startResendCooldown(60);
+      } catch (_) {
+        setMsg("err", "Ошибка сети. Попробуйте ещё раз.");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    async function verifyCode() {
+      const code = (document.getElementById("codeInput").value || "").replace(/\s+/g, "");
+      if (!/^\d{6}$/.test(code)) {
+        setMsg("err", "Введите 6-значный цифровой код из письма.");
+        return;
+      }
+      const btn = document.getElementById("verifyBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/v1/auth/email/verify-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: currentEmail, code }),
+        });
+        if (!res.ok) {
+          setMsg("err", "Неверный или просроченный код. Проверьте письмо или запросите новый.");
+          return;
+        }
+        document.getElementById("stepCode").classList.add("hidden");
+        setMsg("ok", "Аккаунт " + currentEmail + " подтверждён! Теперь скачайте приложение выше и войдите по этому Email.");
+        showToast("Аккаунт успешно создан!");
+      } catch (_) {
+        setMsg("err", "Ошибка сети. Попробуйте ещё раз.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function resetEmail() {
+      clearInterval(resendTimer);
+      document.getElementById("stepCode").classList.add("hidden");
+      document.getElementById("stepEmail").classList.remove("hidden");
+      document.getElementById("codeInput").value = "";
+      clearMsg();
+    }
+
+    document.getElementById("emailInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") requestCode();
+    });
+    document.getElementById("codeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyCode();
+    });
+
+    loadReleases();
+  </script>
+</body>
+</html>

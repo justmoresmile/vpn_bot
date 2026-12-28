@@ -17,7 +17,7 @@ class AuthService:
             api_key
         )
 
-        if user is None:
+        if user is None or user.is_blocked:
             return None
 
         return jwt_service.create_token(
@@ -34,7 +34,7 @@ class AuthService:
             telegram_id
         )
 
-        if user is None:
+        if user is None or user.is_blocked:
             return None
 
         return jwt_service.create_token(

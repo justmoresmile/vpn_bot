@@ -22,6 +22,7 @@ class YooKassaClient:
         amount: float,
         description: str,
         payment_method: str = "sbp",
+        return_url: str | None = None,
     ):
 
         if payment_method not in {
@@ -44,7 +45,7 @@ class YooKassaClient:
                 "confirmation": {
                     "type": "redirect",
                     "return_url": (
-                        settings.payment_return_url
+                        return_url or settings.payment_return_url
                     ),
                 },
                 "capture": True,

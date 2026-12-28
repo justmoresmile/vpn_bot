@@ -1,4 +1,4 @@
-from datetime import datetime
+import time
 
 from app.database.database import db
 
@@ -106,9 +106,7 @@ class WalletRepository:
                     new_balance,
                     payment_id,
                     description,
-                    int(
-                        datetime.now().timestamp()
-                    ),
+                    int(time.time()),
                 ),
             )
 
@@ -203,9 +201,7 @@ class WalletRepository:
                     new_balance,
                     None,
                     description,
-                    int(
-                        datetime.now().timestamp()
-                    ),
+                    int(time.time()),
                 ),
             )
 
@@ -215,6 +211,7 @@ class WalletRepository:
     def get_transactions(
         user_id: int,
         limit: int = 50,
+        offset: int = 0,
     ) -> list[dict]:
 
         rows = db.fetchall(
@@ -231,11 +228,12 @@ class WalletRepository:
             FROM wallet_transactions
             WHERE user_id = ?
             ORDER BY id DESC
-            LIMIT ?
+            LIMIT ? OFFSET ?
             """,
             (
                 user_id,
                 limit,
+                offset,
             ),
         )
 

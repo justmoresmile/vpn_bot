@@ -1,0 +1,17 @@
+[Unit]
+Description=JustVPN 24/7 Server Watchdog & Telegram Controller
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/vpn_bot
+ExecStart=/opt/vpn_bot/.venv/bin/python /opt/vpn_bot/scripts/watchdog_agent.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -27,11 +27,12 @@ class PaymentService:
         user_id: int,
         amount_rubles: int,
         payment_method: str = "sbp",
+        return_url: str | None = None,
     ) -> Payment:
 
-        if amount_rubles < 10:
+        if amount_rubles < 25:
             raise ValueError(
-                "Minimum topup is 10 RUB"
+                "Minimum topup is 25 RUB"
             )
 
         if amount_rubles > 10000:
@@ -53,6 +54,7 @@ class PaymentService:
                     f"на {amount_rubles} руб."
                 ),
                 payment_method=payment_method,
+                return_url=return_url,
             )
 
         except Exception as exc:
@@ -369,6 +371,27 @@ class PaymentService:
                     payment.user_id,
                     activation_result,
                 )
+
+                # =============================================
+                # AUTO BACKUP PAID USERS AFTER PAYMENT
+                # =============================================
+
+                try:
+                    from app.services.backup_service import (
+                        backup_paid_users_snapshot,
+                    )
+
+                    await asyncio.to_thread(
+                        backup_paid_users_snapshot,
+                        reason=f"payment_{payment.id}_u{payment.user_id}",
+                    )
+                except Exception:
+                    logger.exception(
+                        "Paid users backup failed "
+                        "payment={} user={}",
+                        payment.id,
+                        payment.user_id,
+                    )
 
                 # =============================================
                 # USER NOTIFICATION

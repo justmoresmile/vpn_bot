@@ -1,5 +1,9 @@
 from fastapi import APIRouter
 
+from app.api.routes.free_access import router as free_access_router
+from app.api.routes.free_guest import router as free_guest_router
+from app.api.routes.app_update import router as app_update_router
+
 from app.api.routes.health import (
     router as health_router,
 )
@@ -76,3 +80,7 @@ router.include_router(
 router.include_router(
     admin_router
 )
+
+router.include_router(free_access_router)
+router.include_router(free_guest_router)
+router.include_router(app_update_router)

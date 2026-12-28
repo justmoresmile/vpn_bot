@@ -16,6 +16,9 @@ from app.api.schemas.subscription import (
 from app.api.dependencies.auth import (
     get_current_user,
 )
+from app.api.dependencies.internal import (
+    verify_internal_api_key,
+)
 
 from app.domain.user import User
 
@@ -117,6 +120,9 @@ async def my_subscriptions(
 )
 async def sync_user(
     request: SyncUserRequest,
+    _: bool = Depends(
+        verify_internal_api_key
+    ),
 ):
 
     created, user = user_service.sync_user(

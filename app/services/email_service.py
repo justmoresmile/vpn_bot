@@ -1,4 +1,5 @@
 import smtplib
+from urllib.parse import urlencode
 
 from email.headerregistry import Address
 from email.message import EmailMessage
@@ -13,6 +14,9 @@ class EmailService:
         email: str,
         code: str,
     ) -> None:
+
+        magic_query = urlencode({"email": email, "code": code})
+        magic_url = f"https://app.just-cdn.com/api/v1/auth/email/magic?{magic_query}"
 
         message = EmailMessage()
 
@@ -33,8 +37,10 @@ class EmailService:
             f"""
 JustVPN
 
-Код для входа:
+Войти в приложение одним нажатием:
+{magic_url}
 
+Или введите код вручную:
 {code}
 
 Код действует 10 минут.
@@ -156,7 +162,7 @@ JustVPN
         color:#6b7280;
     "
 >
-    Введите этот код в приложении JustVPN
+    Нажмите кнопку ниже, чтобы войти сразу, или введите код вручную
 </div>
 
 </td>
@@ -165,18 +171,55 @@ JustVPN
 <tr>
 <td
     style="
-        padding:20px 32px;
+        padding:16px 32px 8px 32px;
+        text-align:center;
+    "
+>
+
+<a
+    href="{magic_url}"
+    style="
+        display:inline-block;
+        padding:15px 32px;
+        background:#00c8a8;
+        color:#05080f;
+        text-decoration:none;
+        border-radius:14px;
+        font-size:16px;
+        font-weight:800;
+    "
+>
+    Войти в JustVPN
+</a>
+
+</td>
+</tr>
+
+<tr>
+<td
+    style="
+        padding:16px 32px 20px 32px;
         text-align:center;
     "
 >
 
 <div
     style="
+        margin-bottom:8px;
+        font-size:12px;
+        color:#9ca3af;
+    "
+>
+    или введите код вручную
+</div>
+
+<div
+    style="
         display:inline-block;
-        padding:18px 28px;
+        padding:16px 26px;
         background:#f3f4f6;
         border-radius:16px;
-        font-size:36px;
+        font-size:34px;
         font-weight:800;
         letter-spacing:10px;
         color:#111827;
