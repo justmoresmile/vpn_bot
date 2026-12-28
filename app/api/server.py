@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routers import router
 from app.bootstrap import init_ssl
+from app.config import settings
 from app.database.schema import create_tables
 
 from app.services.vpn_service import vpn_service
@@ -34,6 +35,9 @@ app = FastAPI(
     title="JustVPN Backend",
     version="1.0.0",
     lifespan=lifespan,
+    docs_url="/docs" if settings.debug else None,
+    redoc_url="/redoc" if settings.debug else None,
+    openapi_url="/openapi.json" if settings.debug else None,
 )
 
 
@@ -48,13 +52,18 @@ app.include_router(
     public_subscription_router
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
+cors_origins = [
+    "https://app.just-cdn.com",
+]
+if settings.debug:
+    cors_origins.extend([
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://app.just-cdn.com",
-    ],
+    ])
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,7 +1,10 @@
 from app.database.database import db
+from app.database.free_access_schema import create_free_access_tables
+from app.services.auth.mobile_telegram import mobile_telegram_sessions
 
 
 def create_tables():
+    mobile_telegram_sessions.create_table()
 
     # =========================
     # USERS
@@ -197,7 +200,7 @@ def create_tables():
             status TEXT NOT NULL,
 
             device_limit INTEGER NOT NULL
-                DEFAULT 2,
+                DEFAULT 1,
 
             subscription_token TEXT UNIQUE,
 
@@ -653,3 +656,5 @@ def create_tables():
             )
         )
     """)
+
+    create_free_access_tables()

@@ -1,0 +1,2 @@
+# Legacy revoked token in historical commit (removed in scripts/seed_server.py)
+d58300d7bfff6a30a2b1548c89b049385d783ef4:scripts/seed_server.py:generic-api-key:13

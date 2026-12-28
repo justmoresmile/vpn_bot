@@ -1,0 +1,12 @@
+title = "JustVPN Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude build artifacts, dependencies, virtualenvs, and local databases"
+paths = [
+  '''(^|/)(\.venv|venv|__pycache__|node_modules|build|\.dart_tool)/''',
+  '''(^|/)docs/qa/''',
+  '''\.(db|sqlite|sqlite3|apk|exe|jks|png|jpg|jpeg|webp|ico|otf|ttf)$''',
+]

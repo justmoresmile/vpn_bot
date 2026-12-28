@@ -156,6 +156,7 @@ class EmailAuthService:
         email = self.normalize_email(
             email
         )
+        code = code.strip()
 
         now = int(
             time.time()
@@ -236,6 +237,7 @@ class EmailAuthService:
         email = self.normalize_email(
             email
         )
+        code = code.strip()
 
         now = int(
             time.time()
@@ -311,6 +313,9 @@ class EmailAuthService:
                     email
                 )
             )
+
+        if user.is_blocked:
+            return None
 
         return jwt_service.create_token(
             user.id

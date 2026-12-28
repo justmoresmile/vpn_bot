@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class AdminSubscriptionResponse(BaseModel):
@@ -78,7 +78,11 @@ class AdminBalanceAdjustRequest(BaseModel):
         "debit",
     ]
 
-    amount_rubles: Decimal
+    amount_rubles: Decimal = Field(
+        gt=0,
+        le=Decimal("1000000"),
+        allow_inf_nan=False,
+    )
 
     description: str | None = None
 
@@ -101,7 +105,7 @@ class AdminUserBlockResponse(BaseModel):
 
 
 class AdminSubscriptionExtendRequest(BaseModel):
-    days: int
+    days: int = Field(ge=1, le=3650)
 
 
 class AdminSubscriptionExtendResponse(BaseModel):

@@ -1,12 +1,15 @@
 import hashlib
 import hmac
 import json
+import time
 from urllib.parse import parse_qsl
 
 from app.config import settings
 
 
 class TelegramWebAppAuth:
+
+    MAX_AUTH_AGE_SECONDS = 3600
 
     def validate_init_data(
         self,
@@ -52,6 +55,14 @@ class TelegramWebAppAuth:
                 calculated_hash,
                 received_hash,
             ):
+                return None
+
+            auth_date_raw = parsed.get("auth_date")
+            if not auth_date_raw:
+                return None
+            auth_date = int(auth_date_raw)
+            now = int(time.time())
+            if auth_date > now + 60 or (now - auth_date) > self.MAX_AUTH_AGE_SECONDS:
                 return None
 
             user_raw = parsed.get("user")

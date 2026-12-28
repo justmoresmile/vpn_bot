@@ -1,0 +1,21 @@
+{
+  "android": {
+    "latest_version": "1.0.0",
+    "latest_build": 1,
+    "min_supported_build": 1,
+    "download_url": "https://app.just-cdn.com/downloads/justvpn-android-latest.apk",
+    "sha256": "",
+    "changelog": [
+      "Обновлённый дизайн интерфейса JustVPN",
+      "Поддержка обновлений приложения по воздуху (OTA)"
+    ]
+  },
+  "windows": {
+    "latest_version": "1.0.0",
+    "latest_build": 1,
+    "min_supported_build": 1,
+    "download_url": "",
+    "sha256": "",
+    "changelog": []
+  }
+}

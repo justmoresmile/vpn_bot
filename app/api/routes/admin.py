@@ -1,6 +1,7 @@
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Literal
 
+from loguru import logger
 from fastapi import (
     APIRouter,
     Depends,
@@ -423,6 +424,24 @@ async def admin_adjust_balance(
             ),
         )
 
+        try:
+            from app.services.payment_service import (
+                payment_service,
+            )
+
+            await payment_service.activate_balance_access(
+                user_id=user_id,
+            )
+            new_balance = int(
+                wallet_repo.get_balance(user_id)
+                or 0
+            )
+        except Exception:
+            logger.exception(
+                "Admin balance credit: failed to activate balance access user={}",
+                user_id,
+            )
+
     else:
 
         new_balance = wallet_repo.debit(
@@ -443,6 +462,29 @@ async def admin_adjust_balance(
                 detail=(
                     "Insufficient balance"
                 ),
+            )
+
+        try:
+            from app.services.billing_service import (
+                billing_service,
+            )
+
+            active_sub = _latest_subscription(
+                user_id
+            )
+            if (
+                active_sub is not None
+                and active_sub.billing_mode == "balance"
+                and active_sub.billing_enabled
+                and _status_value(active_sub.status) == "active"
+            ):
+                await billing_service.refresh_balance_expiry(
+                    active_sub.id
+                )
+        except Exception:
+            logger.exception(
+                "Admin balance debit: failed to refresh balance expiry user={}",
+                user_id,
             )
 
     return AdminBalanceAdjustResponse(
